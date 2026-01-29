@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // Clone repository
+                git url: 'https://github.com/your-repo.git', branch: 'main'
+            }
+        }
+        stage('Build') {
+            steps {
+                // Build your project
+                sh './gradlew build'
+            }
+        }
+        stage('Test') {
+            steps {
+                // Run tests
+                sh './gradlew test'
+            }
+        }
+        stage('Deploy to Staging') {
+            steps {
+                // Deploy to staging environment
+                sh './deploy.sh staging'
+            }
+        }
+        stage('Deploy to Production') {
+            when {
+                branch 'main'
+            }
+            steps {
+                // Deploy to production environment
+                sh './deploy.sh production'
+            }
+        }
+    }
+}
